@@ -1,77 +1,70 @@
-
 # Digital Image Processing in MATLAB
 
-This repository contains a MATLAB project that demonstrates various digital image processing techniques through an interactive GUI created using MATLAB's GUIDE tool. The project provides functionality for image manipulation, color channel adjustments, thresholding, and histogram operations.
+![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=flat-square)
+![Image Processing Toolbox](https://img.shields.io/badge/Image_Processing_Toolbox-D95319?style=flat-square)
+![GUIDE](https://img.shields.io/badge/GUI-GUIDE-555555?style=flat-square)
+
+A MATLAB desktop app that demonstrates classic image processing techniques. Each button runs one operation and shows the original image next to the result.
+
+![Application interface](Gui_interface.png)
 
 ## Features
 
-The application enables users to perform the following operations:
+| Group | Operations |
+|---|---|
+| **Point operations** | Addition, subtraction, multiplication, division, average, complement (solarisation) |
+| **Colour operations** | Boost or remove the red, green or blue channel; swap any two channels |
+| **Histograms** | Histogram, contrast stretching and equalisation for grayscale and RGB images |
+| **Linear filters** | Average and Laplacian filters for grayscale and RGB images |
+| **Non-linear filters** | Max, min, rank, median and mode filters for grayscale and RGB images |
+| **Segmentation** | Global, automatic (iterative) and adaptive (block-based Otsu) thresholding |
+| **Edge detection** | Sobel, Prewitt and Roberts operators side by side |
+| **Restoration** | Salt-and-pepper noise: average, median, rank and outlier methods. Gaussian noise: image averaging and average filter |
+| **Morphology** | Dilation, erosion, opening, internal and external boundaries, morphological gradient |
 
-### 1. **Image Manipulation**
-   - Addition, subtraction, multiplication, and division of images.
-   - Supports operations between images or with constant values.
+Several operations are written step by step instead of calling a single built-in function, including histogram equalisation from the cumulative distribution, the outlier noise method and iterative threshold selection.
 
-### 2. **Color Channel Adjustments**
-   - Modify individual RGB channels to create color effects such as:
-     - Reddish or bluish tones.
-     - Isolate specific channels for analysis.
+## Requirements
 
-### 3. **Thresholding**
-   - Perform single or double thresholding for segmentation tasks.
-   - Adjust thresholds dynamically via the GUI.
+- MATLAB with the **Image Processing Toolbox**
+- The layout file `project.fig` (see the note below)
 
-### 4. **Histogram Operations**
-   - Compute and display histograms for grayscale and RGB images.
-   - Perform histogram equalization to enhance image contrast.
+> **Missing file:** the interface was built with GUIDE, which stores its layout in `project.fig`. That file is not in this repository yet, so the app window cannot open. The code for every operation is in `project.m` and can be read or run separately.
 
-## Getting Started
+## Getting started
 
-### Prerequisites
-- MATLAB R2018b or later (GUIDE compatibility).
-- Basic understanding of digital image processing concepts.
+```bash
+git clone https://github.com/sherif-mohamed8/Digital-Image-Processing-Matlab.git
+```
 
-### Installation
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/NASO7Y/digital-image-processing-matlab.git
-   ```
-2. Open MATLAB and navigate to the project directory.
-3. Open the GUI file (`project.m` or `.fig`) in MATLAB.
-4. Run the project:
+1. Place `project.fig` in the project folder.
+2. Open the folder in MATLAB and run:
+
    ```matlab
    project
    ```
 
-## Usage
-- Load an image using the GUI.
-- Use the provided buttons and menus to:
-  - Manipulate the image.
-  - Adjust color channels.
-  - Apply thresholding.
-  - View and modify histograms.
+3. Click an operation to see its result, and **Clear** to reset the display.
 
-The GUI is designed to be intuitive and easy to use, making it accessible for beginners and advanced users.
+Most operations use sample images that come with MATLAB, such as `peppers.png` and `cameraman.tif`. Addition, subtraction, multiplication, division and average read two images from a fixed path, so change the `imread` paths in those functions to two images of the same size on your computer.
 
-## Project Structure
-- `project.m`: Main script file containing the callback functions for GUI operations.
-- `.fig` files: GUI layout and design.
-- Supporting files: Additional scripts for specific image processing tasks.
-- `Gui_interface` : photo to show what the interface looks like
+## Project structure
 
+```
+├── project.m            # App code and all image operations
+├── Gui_interface.png    # Screenshot of the interface
+└── README.md
+```
 
-## Contributing
-Contributions are welcome! Feel free to fork the repository, make improvements, and submit pull requests.
+## Team
 
-## Acknowledgments
-- MATLAB and GUIDE for providing tools to create the GUI.
-- Digital image processing concepts inspired by [Digital Image Processing - MATLAB & Simulink](https://www.mathworks.com/discovery/digital-image-processing.html).
+- **Sherif Mohamed**: [GitHub](https://github.com/sherif-mohamed8) · [LinkedIn](https://www.linkedin.com/in/sherif-mohamed8)
+- **Ahmed Noshy**: [GitHub](https://github.com/NASO7Y) · [LinkedIn](https://www.linkedin.com/in/nos7y/)
 
----
+The project was first published at [NASO7Y/Digital-Image-Processing-Matlab](https://github.com/NASO7Y/Digital-Image-Processing-Matlab).
+
 ## Contact
 
-GitHub: naso7y
+**Sherif Mohamed**, AI Engineer
 
-Email: ahmed.noshy2004@gmail.com
-
-LinkedIn: [LinkedIn](https://www.linkedin.com/in/nos7y/)
-
+[GitHub](https://github.com/sherif-mohamed8) · [LinkedIn](https://www.linkedin.com/in/sherif-mohamed8) · [Portfolio](https://sherif-mohamed8.vercel.app/) · [sherif.mohamed82004@gmail.com](mailto:sherif.mohamed82004@gmail.com)
